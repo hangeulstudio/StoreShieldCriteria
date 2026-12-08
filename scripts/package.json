@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "start": "bun run criteria-keeper.ts",
+    "test": "bun test",
     "validate": "bun run validate-schemas.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0",
+    "@anthropic-ai/sdk": "^1.18.0",
     "js-yaml": "^4.1.0",
     "ajv": "^8.17.1"
   },

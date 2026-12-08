@@ -16,7 +16,7 @@ By **[Hangeul Studio](https://github.com/hangeulstudio)**.
 | **risky_frameworks.yaml** | Curated tracking/analytics SDK names plus Apple’s official SDK list that requires bundled PrivacyInfo.xcprivacy. |
 | **sensitive_apis.yaml** | Required-reason API types: symbols, `NSPrivacyAccessedAPIType`, reason codes. For detecting undeclared API usage in binaries. |
 
-All lists and weights follow [Apple’s documentation](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files) (Privacy Manifests, Third-Party SDK requirements, Required Reason API). Headers in the YAML files cite sources and methodology.
+All lists and weights follow [Apple’s documentation](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) (Privacy Manifests, Third-Party SDK requirements, Required Reason API). Headers in the YAML files cite sources and methodology.
 
 ---
 
@@ -78,8 +78,18 @@ Apple sources referenced in the YAML headers:
 
 - [App Store Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 - [Third-Party SDK Requirements](https://developer.apple.com/support/third-party-SDK-requirements/)
-- [Privacy Manifest Files](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files)
-- [Describing Use of Required Reason API](https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api)
+- [Privacy Manifest Files](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files)
+- [Describing Use of Required Reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)
+
+## Criteria Keeper maintenance
+
+The weekly workflow uses Bun 1.4.5 and the committed `scripts/bun.lock`. Run `bun install --frozen-lockfile`, `bun test`, and `bun run validate` from `scripts/` before changing the automation.
+
+The default model is `claude-sonnet-5-5`. The repository variable `ANTHROPIC_MODEL` can override it with a compatible Sonnet model. Keep `ANTHROPIC_API_KEY` and `CRITERIA_SIGNING_KEY` in GitHub Secrets. A retired-model 404 is different from an insufficient-credit error; replacing an API key does not fix a retired model.
+
+To verify a change, run **Actions → Criteria Keeper → Run workflow**, select the repair branch, and set `dry_run` to true. A dry run still uses Anthropic API credits, but does not write criteria, sign a ZIP, or open a criteria PR. The workflow fails if an authoritative Apple source is unavailable, the analysis is incomplete, or the resulting criteria fail their schemas. Only high-confidence additions and modifications may enter a draft PR; removals require manual review.
+
+GitHub may disable scheduled workflows in public repositories after 60 days without repository activity. Check the Actions warning and re-enable the workflow when needed; weekly executions alone do not guarantee that the schedule stays enabled.
 
 ---
 

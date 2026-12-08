@@ -2,7 +2,7 @@ name: Criteria Keeper
 
 on:
   schedule:
-    - cron: "0 9 * * 1" # Every Monday 09:00 UTC
+    - cron: "17 9 * * 1" # Every Monday 09:17 UTC; avoid the start-of-hour queue.
   workflow_dispatch:
     inputs:
       force_pr:
@@ -29,23 +29,32 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v1
+        uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: "1.4.5"
 
       - name: Install dependencies
         working-directory: scripts
-        run: bun install
+        run: bun install --frozen-lockfile
+
+      - name: Test Criteria Keeper
+        working-directory: scripts
+        run: bun test
+
+      - name: Validate current criteria
+        working-directory: scripts
+        run: bun run validate
 
       - name: Run Criteria Keeper
         working-directory: scripts
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-5-5' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           FORCE_PR: ${{ inputs.force_pr || 'false' }}
@@ -55,7 +64,7 @@ jobs:
 
       - name: Upload run log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: criteria-keeper-log-${{ github.run_id }}
           path: scripts/criteria-keeper.log
