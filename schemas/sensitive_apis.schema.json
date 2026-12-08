@@ -31,7 +31,12 @@
         },
         "api_type": {
           "type": "string",
-          "description": "NSPrivacyAccessedAPIType* value for Required Reason APIs, or 'PrivacyPermission' for ATT/permission-gated APIs."
+          "description": "NSPrivacyAccessedAPICategory* value for Required Reason APIs, or 'PrivacyPermission' for ATT/permission-gated APIs.",
+          "pattern": "^(NSPrivacyAccessedAPICategory[A-Za-z]+|PrivacyPermission)$"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["confirmed", "likely", "heuristic"]
         },
         "required_reason": {
           "type": "string",
