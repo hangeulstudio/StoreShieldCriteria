@@ -27,6 +27,7 @@ sensitive_apis:
       - modificationDate
       - fileCreationDate
       - fileModificationDate
+      - "setFileModificationDate:"
       - contentModificationDate
       - contentModificationDateKey
       - creationDateKey

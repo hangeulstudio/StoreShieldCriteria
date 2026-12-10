@@ -2,6 +2,11 @@
 
 Human-readable changes for the public criteria pack. This file is safe to publish: it documents rule updates, Apple references, and release intent. It must not contain secrets, customer data, private app binaries, or internal tokens.
 
+## 2026.12.2
+
+- Detect write-only uses of `UIDocument.fileModificationDate` via the Objective-C setter `setFileModificationDate:`. A document class name alone still does not trigger a File Timestamp finding.
+- Apple reference: https://developer.apple.com/documentation/uikit/uidocument/filemodificationdate
+
 ## 2026.12.1
 
 - Removed `UIDocument` as a standalone File Timestamp signal. The substring matched unrelated UIKit types such as `UIDocumentPickerViewController`. The documented `fileModificationDate` API remains covered.

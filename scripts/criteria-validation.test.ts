@@ -99,6 +99,14 @@ describe("validateCriteria", () => {
     expect(symbols).toContain("fileModificationDate");
   });
 
+  test("detects a write-only use of UIDocument.fileModificationDate", () => {
+    const policy = currentCriteria()["sensitive_apis.yaml"] as {
+      sensitive_apis: { FileTimestamp: { symbols: string[] } };
+    };
+    const { symbols } = policy.sensitive_apis.FileTimestamp;
+    expect(symbols.some((symbol) => "setFileModificationDate:".includes(symbol))).toBe(true);
+  });
+
   test("rejects missing criteria before signing or publishing", () => {
     const criteria = currentCriteria();
     delete criteria["sensitive_apis.yaml"];
