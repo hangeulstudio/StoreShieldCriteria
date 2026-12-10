@@ -1,12 +1,11 @@
 {
   "manifest_version": "2",
-  "version": "2026.6.1",
-  "url": "https://github.com/hangeulstudio/StoreShieldCriteria/releases/download/v2026.6.1/criteria.zip",
+  "version": "2026.12.1",
+  "url": "https://github.com/hangeulstudio/StoreShieldCriteria/releases/download/v2026.12.1/criteria.zip",
   "checksums": {
-    "sensitive_apis.yaml": "sha256:861fe0308221dbaa2db3454108265d5b97893735027e9e8facd720fe51a1bfad",
+    "sensitive_apis.yaml": "sha256:ecf9d4706395e3e3ed0fd0c0e479a9cf1cfb448bb2b94f6c9e791f4957bf8749",
     "risky_frameworks.yaml": "sha256:242cd21868af708a205c0ce2f5a41ef78fcec6e5bccf52212f581296c79d759e",
     "risk_scoring.yaml": "sha256:f4a263ae0432f344129f2cea3c4d6f8f78bf19e0d37e2c70502b6b719498aadb"
   },
-  "changelog": "Correct location visit signals to PrivacyPermission heuristics. Keep Required Reason output aligned to Apple's five official categories for iOS 27 beta/Xcode 27 beta validation.",
-  "signature": "1RdffaEPST/64D9K1RHiZ6jMS5xO1ngSxt0Y2o91WP8peTm9uUz3+Lp1i7cldYLoEASPAWHiJQ5+ElJtOEjwBQ=="
+  "changelog": "Avoid File Timestamp false positives from UIDocument class names. Keep the documented fileModificationDate signal and revalidate Apple’s Required Reason and third-party SDK lists."
 }

@@ -35,8 +35,6 @@ sensitive_apis:
       - NSFileModificationDate
       - NSURLCreationDateKey
       - NSURLContentModificationDateKey
-      # UIKit
-      - UIDocument
       # C-level syscalls (stat family)
       - getattrlist
       - getattrlistbulk
