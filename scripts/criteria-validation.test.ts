@@ -90,6 +90,15 @@ describe("validateCriteria", () => {
     expect(() => validateCriteria(currentCriteria())).not.toThrow();
   });
 
+  test("requires a timestamp signal rather than the presence of a document class", () => {
+    const policy = currentCriteria()["sensitive_apis.yaml"] as {
+      sensitive_apis: { FileTimestamp: { symbols: string[] } };
+    };
+    const { symbols } = policy.sensitive_apis.FileTimestamp;
+    expect(symbols.some((symbol) => "_OBJC_CLASS_$_UIDocumentPickerViewController".includes(symbol))).toBe(false);
+    expect(symbols).toContain("fileModificationDate");
+  });
+
   test("rejects missing criteria before signing or publishing", () => {
     const criteria = currentCriteria();
     delete criteria["sensitive_apis.yaml"];

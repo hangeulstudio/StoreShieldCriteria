@@ -2,6 +2,17 @@
 
 Human-readable changes for the public criteria pack. This file is safe to publish: it documents rule updates, Apple references, and release intent. It must not contain secrets, customer data, private app binaries, or internal tokens.
 
+## 2026.12.1
+
+- Removed `UIDocument` as a standalone File Timestamp signal. The substring matched unrelated UIKit types such as `UIDocumentPickerViewController`. The documented `fileModificationDate` API remains covered.
+- Checked all five Required Reason API categories and their approved reason codes against Apple's reference. Checked the required third-party SDK list against Apple’s list. Both lists match the pack.
+
+Apple references:
+
+- Required Reason API categories: https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype
+- UIDocument.fileModificationDate: https://developer.apple.com/documentation/uikit/uidocument/filemodificationdate
+- Third-Party SDK Requirements: https://developer.apple.com/support/third-party-SDK-requirements/
+
 ## 2026.6.1
 
 Released: 2026-06-14
