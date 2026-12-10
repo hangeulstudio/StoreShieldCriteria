@@ -7,5 +7,6 @@
     "risky_frameworks.yaml": "sha256:242cd21868af708a205c0ce2f5a41ef78fcec6e5bccf52212f581296c79d759e",
     "risk_scoring.yaml": "sha256:f4a263ae0432f344129f2cea3c4d6f8f78bf19e0d37e2c70502b6b719498aadb"
   },
-  "changelog": "Detect write-only uses of UIDocument.fileModificationDate while avoiding File Timestamp false positives from document class names."
+  "changelog": "Detect write-only uses of UIDocument.fileModificationDate while avoiding File Timestamp false positives from document class names.",
+  "signature": "YuzH7OAyeILkt1XlV5ni3rL8qwAf7NTSLeV08pzJEcCg4aLs4LHjdlEpyAafANDSzEL0BcT7ne1NDvCno+gMCQ=="
 }
