@@ -1,12 +1,12 @@
 {
   "manifest_version": "2",
-  "version": "2026.12.1",
-  "url": "https://github.com/hangeulstudio/StoreShieldCriteria/releases/download/v2026.12.1/criteria.zip",
+  "version": "2026.12.2",
+  "url": "https://github.com/hangeulstudio/StoreShieldCriteria/releases/download/v2026.12.2/criteria.zip",
   "checksums": {
-    "sensitive_apis.yaml": "sha256:ecf9d4706395e3e3ed0fd0c0e479a9cf1cfb448bb2b94f6c9e791f4957bf8749",
+    "sensitive_apis.yaml": "sha256:f8ce59f5dec032dcd8f83978559eb031f4dbe0bfb08f3f9f1f2b9b64a5b677f4",
     "risky_frameworks.yaml": "sha256:242cd21868af708a205c0ce2f5a41ef78fcec6e5bccf52212f581296c79d759e",
     "risk_scoring.yaml": "sha256:f4a263ae0432f344129f2cea3c4d6f8f78bf19e0d37e2c70502b6b719498aadb"
   },
-  "changelog": "Avoid File Timestamp false positives from UIDocument class names. Keep the documented fileModificationDate signal and revalidate Apple’s Required Reason and third-party SDK lists.",
-  "signature": "QiTNdgyMRpaPW3CndlN4kXPy+vwvOjafAjSOTyPi0rR1mMGPQ2IJsPAOaxswerKRJVvhJOD+1lrkgOtSZjlGCg=="
+  "changelog": "Detect write-only uses of UIDocument.fileModificationDate while avoiding File Timestamp false positives from document class names.",
+  "signature": "YuzH7OAyeILkt1XlV5ni3rL8qwAf7NTSLeV08pzJEcCg4aLs4LHjdlEpyAafANDSzEL0BcT7ne1NDvCno+gMCQ=="
 }
